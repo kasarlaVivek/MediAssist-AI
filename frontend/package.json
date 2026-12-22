@@ -1,0 +1,28 @@
+{
+  "name": "mediassist-ai-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host localhost --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host localhost --strictPort",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "@testing-library/react": "16.3.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "jsdom": "26.1.0",
+    "tailwindcss": "4.1.18",
+    "vite": "7.3.8",
+    "vitest": "3.2.4"
+  }
+}
