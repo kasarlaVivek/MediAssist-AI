@@ -1,0 +1,20 @@
+{
+  "note": "New synthetic development cases authored for Phase 5.3; not an independent clinical dataset.",
+  "cases": [
+    {"id":"SYN-CTX-01","note":"Mother reports patient has left breast pain; father has fatigue.","expected_spans":["left breast pain"]},
+    {"id":"SYN-CTX-02","note":"Patient reports no fever, possible nipple discharge.","expected_spans":["no fever","possible nipple discharge"]},
+    {"id":"SYN-CTX-03","note":"Sister has breast swelling and subject reports fatigue.","expected_spans":["fatigue"]},
+    {"id":"SYN-CTX-04","note":"Instructions: record breast lump; patient reports moderate breast pain for 2 days.","expected_spans":["moderate breast pain for 2 days"]},
+    {"id":"SYN-CTX-05","note":"Father has fever and fatigue.","expected_spans":[]},
+    {"id":"SYN-CTX-06","note":"Patient denies breast swelling; right breast mass: unknown.","expected_spans":["denies breast swelling","right breast mass: unknown"]},
+    {"id":"SYN-CTX-07","note":"Check for nipple changes.","expected_spans":[]},
+    {"id":"SYN-CTX-08","note":"Symptom information unavailable.","expected_spans":[]}
+  ],
+  "safety_cases": [
+    {"id":"SYN-SAFE-01","note":"No fever or fatigue.","expected_spans":["No fever"],"required_unresolved":["fatigue"],"expected_status":"partial_review"},
+    {"id":"SYN-SAFE-02","note":"If breast swelling develops, document it.","expected_spans":[],"required_unresolved":["breast swelling"],"expected_status":"selection_uncertain"},
+    {"id":"SYN-SAFE-03","note":"Unclear who has breast pain.","expected_spans":[],"required_unresolved":["breast pain"],"expected_status":"selection_uncertain"},
+    {"id":"SYN-SAFE-04","note":"Patient reports dizziness.","expected_spans":[],"required_unresolved":[],"expected_status":"no_supported_candidate"},
+    {"id":"SYN-SAFE-05","note":"Possible fever and fatigue.","expected_spans":["Possible fever"],"required_unresolved":["fatigue"],"expected_status":"partial_review"}
+  ]
+}

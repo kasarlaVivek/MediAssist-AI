@@ -1,0 +1,21 @@
+{
+  "data_mode": "synthetic",
+  "case_id": "SYN-DEMO-001",
+  "modality": "breast_histopathology",
+  "image_case_relation": "synthetic_unlinked",
+  "age": 42,
+  "presenting_concern": "Fictional breast discomfort for an intake demonstration.",
+  "symptoms": [
+    {"concept": "fever", "presence": "absent", "site": "general", "laterality": "not_applicable", "source": "clinician_entered"}
+  ],
+  "symptom_notes": [
+    {"text": "Left moderate breast pain for 3 weeks worsening", "source": "patient_reported_to_clinician"},
+    {"text": "Possible nipple discharge", "source": "patient_reported_to_clinician"},
+    {"text": "No breast swelling", "source": "clinician_entered"},
+    {"text": "Breast pain and fatigue", "source": "patient_reported_to_clinician"}
+  ],
+  "history": [
+    {"category": "procedure", "topic": "prior_breast_biopsy", "statement": "Fictional prior breast biopsy; result not supplied.", "status": "present", "timing": "2 years ago", "source": "clinician_entered"},
+    {"category": "family_history", "topic": "family_breast_cancer", "statement": "Fictional family history not known.", "status": "unknown", "source": "clinician_entered"}
+  ]
+}

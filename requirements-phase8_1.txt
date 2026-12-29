@@ -1,0 +1,2 @@
+# Use the existing PyTorch, NumPy and Matplotlib environment.
+nibabel==5.5.0

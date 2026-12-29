@@ -1,0 +1,45 @@
+[ml]
+Ran 171 tests in 23.802s
+OK
+
+[backend]
+Ran 63 tests in 25.534s
+OK
+
+[release-ui]
+ Test Files  9 passed (9)
+      Tests  40 passed (40)
+
+[release-review]
+Hosted application and model preflight passed
+
+[final-check_examples]
+breast-a 201
+breast-b 201
+mri 201
+slice-a 201
+slice-b 201
+slice-c 201
+Guided breast review and evidence passed
+Visitor reports, viewer, session cleanup and revocation passed
+
+[model-install]
+Verified local model qwen2.5-0.5b-instruct-q4_k_m.gguf
+
+[release-browser]
+PASS custom sample + structured symptom + live Qwen + reviewed report without files
+RESULT automatic 0
+RESULT guide 0
+PASS MRI fallback from operator form without a scan file
+RESULT op 0
+PASS offline personal / mobile / separate image and combined / fictional save, history, reopen and delete
+RESULT service12 0
+RESULT profile11 0
+RESULT phase11 0
+
+[live]
+Public home, assets and API passed
+Public guest session, Slice A inference and report passed
+Public note processing passed with unconfirmed fatigue suggestion
+Verified public Slice C (1841): glioma 0.9768201112747192
+Guest revocation passed

@@ -1,0 +1,27 @@
+{
+  "draft_id": "a80f73a0ca8ba49c0d0ad26c6b8feba48e06ad2ec663c594680b81fef6883702",
+  "reviewed_context": true,
+  "reviewer_mode": "synthetic_demo",
+  "decisions": [
+    {
+      "candidate_id": "structured-001",
+      "action": "accept"
+    },
+    {
+      "candidate_id": "note-001",
+      "action": "accept"
+    },
+    {
+      "candidate_id": "note-002",
+      "action": "accept"
+    },
+    {
+      "candidate_id": "note-003",
+      "action": "accept"
+    },
+    {
+      "candidate_id": "note-004",
+      "action": "unresolved"
+    }
+  ]
+}

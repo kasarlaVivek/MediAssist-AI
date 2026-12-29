@@ -1,0 +1,131 @@
+{
+  "schema_version": "phase9.2-neurological-corpus-v1",
+  "version": "neurology-educational-2026-12-28-v1",
+  "max_source_age_days": 365,
+  "scope": "Adult neurological symptom and history education; not a patient-specific protocol",
+  "sources": [
+    {
+      "source_id": "NHS-BRAIN",
+      "title": "Brain tumours",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/brain-tumours/",
+      "retrieved_on": "2026-12-28",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "af4bc2439a933e50407b609faf31135487f3155bc58b04c90910bec3588ea0cc"
+    },
+    {
+      "source_id": "NHS-MALIGNANT",
+      "title": "Symptoms of a malignant brain tumour (brain cancer)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/malignant-brain-tumour/symptoms/",
+      "retrieved_on": "2026-12-28",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "4d52e3106cfd3b1f0fc2d35f3df0936507d6455ee39db984d7e9107e258bb390"
+    },
+    {
+      "source_id": "NCI-PATIENT",
+      "title": "Adult Central Nervous System Tumors Treatment (PDQ) – Patient Version",
+      "publisher": "National Cancer Institute",
+      "url": "https://www.cancer.gov/types/brain/patient/adult-brain-treatment-pdq",
+      "retrieved_on": "2026-12-28",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "cc2539e935de24e20a886402b616c541f46b64b9c449e0550e129889cc691009"
+    },
+    {
+      "source_id": "NCI-HP",
+      "title": "Central Nervous System Tumors Treatment (PDQ) – Health Professional Version",
+      "publisher": "National Cancer Institute",
+      "url": "https://www.cancer.gov/types/brain/hp/adult-brain-treatment-pdq",
+      "retrieved_on": "2026-12-28",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "e22e2e3a45d9e9ad9761e33ac70a6c78c27bab693a6a02759f8bf059548d670b"
+    }
+  ],
+  "passages": [
+    {
+      "passage_id": "NEU-01",
+      "source_id": "NHS-MALIGNANT",
+      "heading": "Headache, nausea, vomiting, seizure and vision changes",
+      "topics": [
+        "headache",
+        "nausea_vomiting",
+        "seizure",
+        "vision_change",
+        "drowsiness",
+        "cognitive_change"
+      ],
+      "paraphrase": "Brain tumours can be associated with changing headaches, nausea, seizures, alterations in eyesight or alertness, and difficulties with thinking. These symptoms may have other causes and cannot establish a tumour diagnosis.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "NEU-02",
+      "source_id": "NHS-BRAIN",
+      "heading": "Weakness, speech, vision and memory symptoms",
+      "topics": [
+        "weakness",
+        "speech_change",
+        "vision_change",
+        "cognitive_change",
+        "seizure",
+        "headache",
+        "nausea_vomiting",
+        "drowsiness"
+      ],
+      "paraphrase": "Symptoms vary with the affected brain area. Possible changes include one-sided weakness, communication or visual difficulty, memory or personality changes, seizures, headache and vomiting. Symptoms may be absent initially.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "NEU-03",
+      "source_id": "NCI-PATIENT",
+      "heading": "Neurological examination: balance, coordination, sensation, weakness and vision",
+      "topics": [
+        "balance_change",
+        "sensory_change",
+        "weakness",
+        "vision_change",
+        "cognitive_change",
+        "prior_neurological_exam"
+      ],
+      "paraphrase": "A neurological examination evaluates cognition, gait, coordination, muscle function, sensation and reflexes. Visual field testing examines the extent of sight. These evaluations form part of professional assessment rather than confirming a tumour by themselves.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "NEU-04",
+      "source_id": "NCI-HP",
+      "heading": "MRI, CT and other possible explanations",
+      "topics": [
+        "prior_brain_imaging"
+      ],
+      "paraphrase": "MRI and CT serve complementary roles when evaluating central nervous system lesions. Infection, vascular abnormalities and infarction can produce similar presentations. Imaging findings require professional interpretation in context.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "NEU-05",
+      "source_id": "NCI-HP",
+      "heading": "Biopsy and diagnostic confirmation",
+      "topics": [
+        "prior_brain_biopsy"
+      ],
+      "paraphrase": "Tissue examination may be needed to confirm a suspected primary brain tumour because imaging appearances can be misleading. Whether a procedure is appropriate depends on clinical and radiological assessment, not an experimental mask.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "NEU-06",
+      "source_id": "NCI-PATIENT",
+      "heading": "Balance, walking, speech and other neurological symptoms",
+      "topics": [
+        "balance_change",
+        "speech_change",
+        "weakness",
+        "cognitive_change",
+        "drowsiness",
+        "headache",
+        "seizure",
+        "nausea_vomiting",
+        "vision_change"
+      ],
+      "paraphrase": "Brain tumour symptoms vary with location, affected function and lesion size. Changes in walking or balance, communication, strength, thinking and wakefulness can occur, but similar symptoms may result from different conditions.",
+      "review_state": "source_checked"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ flowchart TD
     DATA["Authorized BreaKHis data"] --> TRAIN
 ```
 
-Only UI, API health route, settings, and tests exist in Phase 0. All arrows for image analysis, storage, and training represent future implementation.
+The Phase 0 UI/API health foundation, Phase 1 dataset preparation/DataLoader, and Phase 2 classifier training/evaluation/inference code exist. Phase 2 real GPU training, evaluation and Windows inference are user-confirmed. Phase 3 real checkpoint explanation and comparison summary are user-confirmed. Phase 4 standalone MedGemma implementation is synthetic-tested; genuinely gated GPU inference is pending. Full analysis and storage remain future implementation.
 
 ## Module contracts (planned)
 
@@ -47,7 +47,7 @@ Only UI, API health route, settings, and tests exist in Phase 0. All arrows for 
 | Persistence | Python sqlite3 | Phase 6 |
 | Medical volumes | pydicom, NiBabel, modality-specific tools | Phase 8 |
 
-Heavy packages are deliberately not installed yet. Freeze exact versions once their phase is tested. Use the PyTorch installer selector for the actual OS and CUDA support; do not install arbitrary mismatched CUDA versions.
+Phase 1 adds data packages and a matched CPU PyTorch/Torchvision pair in separate requirements/setup instructions. Future VLM and modality-specific dependencies remain deferred. Freeze exact versions once their phase is tested. Use the PyTorch installer selector for the actual OS and CUDA support; do not install arbitrary mismatched CUDA versions.
 
 ## Compute plan
 
@@ -76,7 +76,7 @@ Workspace measured during Phase 0: Linux, Python 3.12.16, Node 24.24.0, npm 11.2
 | LIDC-IDRI | https://www.cancerimagingarchive.net/collection/lidc-idri/ | Lung nodule analysis, phase 8B |
 | CBIS-DDSM | https://www.cancerimagingarchive.net/collection/cbis-ddsm/ | Mammography lesion analysis, phase 8C |
 
-BreaKHis official page gives conflicting total counts (9,109 in the opening text; 7,909 in its table). Verify archive inventory by patient, class and magnification in Phase 1. It specifies non-commercial research with citation: Spanhol et al., IEEE TBME 63(7), 1455–1462 (2016). Do not redistribute the dataset without verifying permission. MedGemma is gated; review and accept the Health AI Developer Foundations terms in your own account before access. Later datasets will need their own terms verification. No assets accessed or downloaded in Phase 0.
+BreaKHis official page gives conflicting total counts (9,109 in the opening text; 7,909 in its table). Verify archive inventory by patient, class and magnification in Phase 1. It specifies non-commercial research with citation: Spanhol et al., IEEE TBME 63(7), 1455–1462 (2016). Do not redistribute the dataset without verifying permission. MedGemma is gated; review and accept the Health AI Developer Foundations terms in your own account before access. Later datasets will need their own terms verification. No assets accessed or downloaded in Phase 0; see the Phase 1 guide and progress for actual BreaKHis verification.
 
 ## Phase gates
 

@@ -1,0 +1,65 @@
+// @vitest-environment jsdom
+import React from 'react'
+import {afterEach,it,expect,vi} from 'vitest'
+import {cleanup,fireEvent,render,screen} from '@testing-library/react'
+import NeuroContext from './NeuroContext'
+afterEach(cleanup)
+it('requires review and content; edits invalidate confirmation and typed context is sent',()=>{
+ const save=vi.fn()
+ render(<NeuroContext report={{research_case_id:'SYN-MRI-086',neurological_revision:null}} onSave={save}/>)
+ const button=screen.getByRole('button',{name:'Confirm and save context'})
+ expect(button.disabled).toBe(true)
+ fireEvent.click(screen.getByRole('checkbox'))
+ expect(button.disabled).toBe(true)
+ fireEvent.click(screen.getByRole('button',{name:'Add neurological symptom'}))
+ fireEvent.change(screen.getByLabelText('Presence'),{target:{value:'present'}})
+ fireEvent.change(screen.getByLabelText('Relative timing'),{target:{value:'2 weeks'}})
+ fireEvent.click(screen.getByRole('checkbox'))
+ expect(button.disabled).toBe(false)
+ fireEvent.change(screen.getByLabelText('Severity'),{target:{value:'moderate'}})
+ expect(button.disabled).toBe(true)
+ fireEvent.click(screen.getByRole('checkbox'))
+ fireEvent.submit(button.closest('form'))
+ expect(save).toHaveBeenCalledWith(expect.objectContaining({case_id:'SYN-MRI-086',modality:'brain_mri',image_case_relation:'synthetic_unlinked',reviewed_context:true,symptoms:[expect.objectContaining({concept:'headache',presence:'present',timing:'2 weeks',severity:'moderate'})]}))
+})
+it('preserves negation, supports editing and explicitly confirmed context removal',()=>{
+ const clear=vi.fn()
+ render(<NeuroContext report={{research_case_id:'SYN-MRI-086',neurological_revision:'rev',clinical_context:{input:{age:45,symptoms:[{concept:'seizure',presence:'absent',severity:'not_assessed',progression:'not_assessed',laterality:'unknown',source:'unknown'}],history:[]},summary:{symptom_counts:{present:0,absent:1,unknown:0,not_assessed:0},history_counts:{present:0,absent:0,unknown:0,not_assessed:0},warning:'Inventory only.'}}}} onSave={()=>{}} onClear={clear}/>)
+ expect(screen.getByText('Absent')).toBeTruthy()
+ expect(screen.getByRole('button',{name:'Retrieve neurological evidence'})).toBeTruthy()
+ fireEvent.click(screen.getByRole('button',{name:'Edit neurological context'}))
+ expect(screen.getByRole('button',{name:'Confirm and save context'}).disabled).toBe(true)
+ fireEvent.click(screen.getByRole('button',{name:'Cancel edit'}))
+ fireEvent.click(screen.getByRole('button',{name:'Remove context only'}))
+ expect(clear).not.toHaveBeenCalled()
+ fireEvent.click(screen.getByRole('button',{name:'Confirm remove context'}))
+ expect(clear).toHaveBeenCalledWith({case_id:'SYN-MRI-086',expected_revision:'rev'})
+})
+it('invalid stored context does not expose the editable form',()=>{
+ render(<NeuroContext report={{research_case_id:'SYN-MRI-086',clinical_context:{status:'stored_context_invalid'}}}/>)
+ expect(screen.getByRole('alert')).toBeTruthy()
+ expect(screen.queryByRole('button',{name:'Confirm and save context'})).toBeNull()
+})
+
+it('retrieves only confirmed revision and displays source-linked evidence',()=>{
+ const retrieve=vi.fn()
+ render(<NeuroContext report={{research_case_id:'SYN-MRI-001',neurological_revision:'rev',clinical_context:{input:{age:45,symptoms:[],history:[]}},medical_evidence:{status:'retrieved',topics:[{topic:'headache',kind:'symptom',status:'retrieved',matches:[{passage_id:'P1',heading:'General symptoms',paraphrase:'Educational text.',source:{publisher:'NHS',title:'Brain tumours',url:'https://www.nhs.uk/conditions/brain-tumours/'}}]},{topic:'seizure',kind:'symptom',status:'not_queried_absent',matches:[]}]}}} onRetrieve={retrieve}/>)
+ fireEvent.click(screen.getByRole('button',{name:'Retrieve neurological evidence'}))
+ expect(retrieve).toHaveBeenCalledWith({case_id:'SYN-MRI-001',expected_revision:'rev'})
+ expect(screen.getByRole('link',{name:'Brain tumours'}).getAttribute('href')).toBe('https://www.nhs.uk/conditions/brain-tumours/')
+ expect(screen.getByText(/Not queried absent/i)).toBeTruthy()
+ fireEvent.click(screen.getByRole('button',{name:'Edit neurological context'}))
+ expect(screen.queryByRole('button',{name:'Retrieve neurological evidence'})).toBeNull()
+})
+
+it('requires review before analyzing with optional symptoms and keeps case IDs bound',()=>{
+ const onSave=vi.fn()
+ render(<NeuroContext before report={{research_case_id:'SYN-SLICE-C'}} modality="brain_t1ce_2d_slice" onSave={onSave}/>)
+ const button=screen.getByRole('button',{name:'Analyze and retrieve evidence'})
+ expect(button.disabled).toBe(true)
+ fireEvent.click(screen.getByText('Add neurological symptom'))
+ fireEvent.click(screen.getByRole('checkbox'))
+ fireEvent.click(button)
+ expect(onSave).toHaveBeenCalledWith(expect.objectContaining({case_id:'SYN-SLICE-C',modality:'brain_t1ce_2d_slice',reviewed_context:true}),true)
+ expect(screen.queryByText('Medical evidence')).toBeNull()
+})

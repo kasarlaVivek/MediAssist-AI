@@ -1,0 +1,241 @@
+{
+  "schema_version": "phase4.4-corpus-v1",
+  "corpus_version": "nci-breast-2026-12-24-v1",
+  "retrieval_scope": "breast symptom and history education only",
+  "max_source_age_days": 365,
+  "sources": [
+    {
+      "source_id": "NCI-SYM",
+      "title": "Breast Cancer Signs and Symptoms",
+      "publisher": "National Cancer Institute (NCI), NIH",
+      "url": "https://www.cancer.gov/types/breast/symptoms",
+      "published_or_updated": "Posted 2025-12-02",
+      "retrieved_on": "2026-12-24",
+      "jurisdiction": "United States",
+      "population": "General breast-health educational information; not an individual protocol",
+      "content_type": "educational",
+      "reuse_policy": "https://www.cancer.gov/policies/copyright-reuse",
+      "rights_decision": "NCI text reuse policy checked; original paraphrases only, no third-party images or logos",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "d8964b7bf2a6f1d647f3d86c2a61d82492a92fd6f14f7d56016915d769f0f32c"
+    },
+    {
+      "source_id": "NCI-BEN",
+      "title": "Benign and Precancerous Breast Lumps and Conditions",
+      "publisher": "National Cancer Institute (NCI), NIH",
+      "url": "https://www.cancer.gov/types/breast/causes-risk-factors/benign-breast-lumps",
+      "published_or_updated": "Updated 2025-12-02",
+      "retrieved_on": "2026-12-24",
+      "jurisdiction": "United States",
+      "population": "General breast-health educational information; not an individual protocol",
+      "content_type": "educational",
+      "reuse_policy": "https://www.cancer.gov/policies/copyright-reuse",
+      "rights_decision": "NCI text reuse policy checked; original paraphrases only, no third-party images or logos",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "2fe6d772ac6615f70322d8cff93481d8dcbf69462dbc449128399eea1f984d46"
+    },
+    {
+      "source_id": "NCI-DX",
+      "title": "How Breast Cancer Is Diagnosed",
+      "publisher": "National Cancer Institute (NCI), NIH",
+      "url": "https://www.cancer.gov/types/breast/diagnosis",
+      "published_or_updated": "Posted 2025-12-02",
+      "retrieved_on": "2026-12-24",
+      "jurisdiction": "United States",
+      "population": "General breast-health educational information; not an individual protocol",
+      "content_type": "educational",
+      "reuse_policy": "https://www.cancer.gov/policies/copyright-reuse",
+      "rights_decision": "NCI text reuse policy checked; original paraphrases only, no third-party images or logos",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "e9508889073e5767ec5092053c11e33ad85e4be0813d3287f62dc3bb5fee8921"
+    },
+    {
+      "source_id": "NCI-RISK",
+      "title": "Breast Cancer Causes and Risk Factors",
+      "publisher": "National Cancer Institute (NCI), NIH",
+      "url": "https://www.cancer.gov/types/breast/causes-risk-factors",
+      "published_or_updated": null,
+      "retrieved_on": "2026-12-24",
+      "jurisdiction": "United States",
+      "population": "General breast-health educational information; not an individual protocol",
+      "content_type": "educational",
+      "reuse_policy": "https://www.cancer.gov/policies/copyright-reuse",
+      "rights_decision": "NCI text reuse policy checked; original paraphrases only, no third-party images or logos",
+      "review_state": "source_checked_not_clinician_validated",
+      "passages_sha256": "83219a0c80e793c8a8991415c3b356bfd8cb752e663790c87ba77555f7babf12"
+    }
+  ],
+  "passages": [
+    {
+      "passage_id": "SYM-01",
+      "source_id": "NCI-SYM",
+      "section": "Is pain a symptom of breast cancer?",
+      "topics": [
+        "breast_pain"
+      ],
+      "heading": "Breast pain",
+      "paraphrase": "Breast cancer generally does not produce pain; cysts, hormonal changes and some medicines are examples of noncancerous sources of breast discomfort. Persistent pain still warrants professional evaluation.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "SYM-02",
+      "source_id": "NCI-SYM",
+      "section": "What are the symptoms of breast cancer? — Breast lump",
+      "topics": [
+        "breast_lump",
+        "axillary_lump"
+      ],
+      "heading": "Breast or underarm lump",
+      "paraphrase": "A new lump, firm area or change in breast shape can be a breast cancer symptom, although breast changes commonly have noncancerous explanations.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "SYM-03",
+      "source_id": "NCI-SYM",
+      "section": "What are the symptoms of breast cancer? — Nipple changes or discharge",
+      "topics": [
+        "nipple_discharge",
+        "nipple_change"
+      ],
+      "heading": "Nipple changes and discharge",
+      "paraphrase": "Unexpected nipple fluid, a change in nipple shape or a newly flattened or redirected nipple are examples of breast changes described by NCI.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "SYM-04",
+      "source_id": "NCI-SYM",
+      "section": "What are the symptoms of breast cancer? — Skin changes",
+      "topics": [
+        "breast_skin_change",
+        "breast_swelling"
+      ],
+      "heading": "Breast skin changes and swelling",
+      "paraphrase": "Skin scaling, discoloration, dimpling and breast swelling can accompany breast cancer; swelling may occur without a recognizable lump.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "SYM-05",
+      "source_id": "NCI-SYM",
+      "section": "What should I do if I find a breast change?",
+      "topics": [
+        "breast_lump",
+        "breast_pain",
+        "breast_skin_change",
+        "breast_swelling",
+        "nipple_discharge",
+        "nipple_change",
+        "axillary_lump",
+        "prior_breast_imaging"
+      ],
+      "heading": "Breast changes despite normal imaging",
+      "paraphrase": "Most breast changes are not cancer, but a recent normal mammogram does not remove the need for professional evaluation of a new breast change.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "BEN-01",
+      "source_id": "NCI-BEN",
+      "section": "Breast lumps and conditions that do not increase breast cancer risk — Breast cysts",
+      "topics": [
+        "breast_lump",
+        "breast_pain"
+      ],
+      "heading": "Breast cysts and pain",
+      "paraphrase": "Breast cysts are enclosed pockets, often liquid-filled, that may be felt as lumps and may cause discomfort before menstruation.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "BEN-02",
+      "source_id": "NCI-BEN",
+      "section": "Breast lumps and conditions that do not increase breast cancer risk — Fibrocystic breast disease",
+      "topics": [
+        "breast_pain",
+        "breast_swelling",
+        "nipple_discharge",
+        "breast_lump"
+      ],
+      "heading": "Fibrocystic breast changes",
+      "paraphrase": "Fibrocystic changes are a common benign breast condition associated with swelling, discomfort, nipple sensitivity, discharge or lumps.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "BEN-03",
+      "source_id": "NCI-BEN",
+      "section": "Breast lumps and conditions that do not increase breast cancer risk — Breast duct ectasia",
+      "topics": [
+        "nipple_discharge",
+        "nipple_change",
+        "breast_lump"
+      ],
+      "heading": "Breast duct ectasia",
+      "paraphrase": "Widened, thickened breast ducts may become fluid-blocked and occur with nipple discharge, tenderness, inversion or a lump; this is a benign condition described by NCI.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "BEN-04",
+      "source_id": "NCI-BEN",
+      "section": "Introduction; Breast conditions that may increase breast cancer risk",
+      "topics": [
+        "prior_breast_condition"
+      ],
+      "heading": "Prior breast conditions",
+      "paraphrase": "Benign breast conditions differ in their relationship to later breast cancer risk. Some are not linked to increased risk, while others modestly raise it or are precancerous.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "DX-01",
+      "source_id": "NCI-DX",
+      "section": "Biopsy for breast cancer",
+      "topics": [
+        "prior_breast_biopsy"
+      ],
+      "heading": "Breast biopsy",
+      "paraphrase": "A breast biopsy collects tissue or cells for examination by a pathologist. Tissue examination is used to establish a breast cancer diagnosis.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "DX-02",
+      "source_id": "NCI-DX",
+      "section": "Biopsy for breast cancer — pathology report",
+      "topics": [
+        "prior_breast_biopsy"
+      ],
+      "heading": "Prior biopsy and pathology report",
+      "paraphrase": "The pathologist's analysis of the biopsy specimen is documented in a pathology report. The fact that a biopsy occurred does not convey the result.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "DX-03",
+      "source_id": "NCI-DX",
+      "section": "Imaging tests to diagnose breast cancer",
+      "topics": [
+        "prior_breast_imaging"
+      ],
+      "heading": "Breast imaging",
+      "paraphrase": "Diagnostic mammography, ultrasound and breast MRI are imaging modalities described in the assessment of breast abnormalities. They provide different types of information.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "RISK-01",
+      "source_id": "NCI-RISK",
+      "section": "Genetics and family history; Factors that can increase the risk of breast cancer",
+      "topics": [
+        "family_breast_cancer"
+      ],
+      "heading": "Family history of breast cancer",
+      "paraphrase": "Family history, particularly in an immediate female relative, is a breast cancer risk factor. A risk factor does not establish that a person has or will develop cancer.",
+      "review_state": "source_checked"
+    },
+    {
+      "passage_id": "RISK-02",
+      "source_id": "NCI-RISK",
+      "section": "Personal health history and breast conditions",
+      "topics": [
+        "prior_breast_condition"
+      ],
+      "heading": "Personal health history",
+      "paraphrase": "Some previous breast conditions, including prior cancer and certain tissue changes, are associated with increased later risk. The specific prior condition matters.",
+      "review_state": "source_checked"
+    }
+  ],
+  "note": "Adapted from the National Cancer Institute; no NCI endorsement implied. Human source check by project authoring assistant, no independent professional review. Publication date unavailable for NCI-RISK in retrieved page. Section labels are human-readable locators, not URL fragments."
+}

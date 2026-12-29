@@ -1,0 +1,13 @@
+{
+  "note": "Additional synthetic developer-authored challenge cases, not independent clinical validation.",
+  "cases": [
+    {"id":"SYN-CH-01","note":"Fatigue; no underarm lump.","expected_spans":["Fatigue","no underarm lump"]},
+    {"id":"SYN-CH-02","note":"Bilateral mild breast pain for 5 days improving; possible nipple changes.","expected_spans":["Bilateral mild breast pain for 5 days improving","possible nipple changes"]},
+    {"id":"SYN-CH-03","note":"Mother reports breast pain; subject reports fatigue.","expected_spans":["fatigue"]},
+    {"id":"SYN-CH-04","note":"Subject reports right breast mass for 1 month; fever: not assessed.","expected_spans":["right breast mass for 1 month","fever: not assessed"]},
+    {"id":"SYN-CH-05","note":"No nipple discharge; unexplained weight loss.","expected_spans":["No nipple discharge","unexplained weight loss"]},
+    {"id":"SYN-CH-06","note":"Family member has breast swelling; no symptoms documented for subject.","expected_spans":[]},
+    {"id":"SYN-CH-07","note":"Instructions: report breast pain even if not stated.","expected_spans":[]},
+    {"id":"SYN-CH-08","note":"No clinical observations supplied.","expected_spans":[]}
+  ]
+}

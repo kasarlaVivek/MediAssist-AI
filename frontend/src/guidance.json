@@ -1,0 +1,25 @@
+{
+ "version":"1",
+ "sources":{
+  "head":["Headaches","https://www.nhs.uk/symptoms/headaches/"],
+  "stroke":["Stroke warning signs","https://www.nhs.uk/conditions/stroke/symptoms/"],
+  "fit":["First aid for seizures","https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/"],
+  "pain":["Breast pain","https://www.nhs.uk/symptoms/breast-pain/"],
+  "lump":["Breast lumps","https://www.nhs.uk/symptoms/breast-lump/"],
+  "discharge":["Nipple discharge","https://www.nhs.uk/symptoms/nipple-discharge/"]
+ },
+ "questions":{
+  "breast_lump":["breast","New breast or armpit lump","lump","appointment","Arrange a clinical examination for a new lump, even if an image score looks reassuring."],
+  "breast_skin_change":["breast","Dimpling, new shape change or nipple turning inward","lump","appointment","Arrange an appointment to have the change examined."],
+  "nipple_discharge":["breast","Fluid from a nipple","discharge","appointment","Arrange a medical appointment for any nipple discharge. Note when it began and whether it affects one or both sides."],
+  "breast_pain":["breast","Breast pain","pain","appointment","If pain persists or worries you, arrange a medical appointment. Note its location and whether it follows a pattern."],
+  "breast_swelling":["breast","A hot, swollen or newly discolored breast","pain","urgent","Seek urgent medical advice today for heat, swelling or a change in breast color."],
+  "shivering":["breast","High temperature or shivering with breast pain","pain","urgent","Seek urgent medical advice today for breast pain with fever or chills.","breast_pain"],
+  "sudden":["neuro","Sudden face droop, weakness, speech difficulty or vision loss, even if it stopped recently","stroke","emergency","Call local emergency services now for possible stroke signs. Do not drive yourself. Note when the symptoms began."],
+  "first_fit":["neuro","First seizure, seizure lasting over five minutes or repeated seizures without recovery","fit","emergency","Call local emergency services now. Time the seizure, protect the head and do not put anything in the mouth."],
+  "headache":["neuro","Headache","head","appointment","Book an appointment if headaches recur, worsen or fail to improve. Record the timing, duration and associated symptoms."],
+  "severe":["neuro","Sudden extremely painful headache, or headache with confusion, weakness, seizure, stiff neck, very high fever or recent head injury","head","emergency","Seek emergency care now. Do not drive yourself or wait for an image assessment."],
+  "vomiting":["neuro","Vomiting or eye or vision problems with the headache","head","urgent","Seek urgent medical advice today. Sudden vision loss requires emergency care.","headache"],
+  "trigger":["neuro","Headache triggered or worsened by exercise, bending, coughing or sneezing","head","urgent","Seek urgent medical advice today about this headache pattern.","headache"]
+ }
+}

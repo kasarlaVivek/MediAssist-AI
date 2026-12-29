@@ -1,0 +1,103 @@
+{
+  "dataset_kind": "official",
+  "config": {
+    "dataset": "BreaKHis v1",
+    "seed": 42,
+    "split_fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "class_to_index": {
+      "benign": 0,
+      "malignant": 1
+    },
+    "image_size": 224,
+    "resize_short_side": 256,
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "patient_group_policy": "year and numeric specimen ID; group letter suffix variants conservatively",
+    "augmentation": {
+      "horizontal_flip": 0.5,
+      "vertical_flip": 0.5,
+      "rotation_degrees": 15
+    }
+  },
+  "png_candidates": 7909,
+  "valid_before_deduplication": 7909,
+  "exact_specimen_ids_before_deduplication": 81,
+  "patient_groups_before_deduplication": 70,
+  "class_counts_before_deduplication": {
+    "malignant": 5429,
+    "benign": 2480
+  },
+  "retained_images": 7784,
+  "excluded_images": 125,
+  "rejection_reasons": {
+    "exact pixel duplicate within group": 125
+  },
+  "patient_groups": 70,
+  "specimens": 81,
+  "class_counts": {
+    "malignant": 5304,
+    "benign": 2480
+  },
+  "magnification_counts": {
+    "100": 2048,
+    "200": 1981,
+    "40": 1961,
+    "400": 1794
+  },
+  "splits": {
+    "test": {
+      "images": 1135,
+      "patient_groups": 11,
+      "images_by_class": {
+        "malignant": 624,
+        "benign": 511
+      },
+      "groups_by_class": {
+        "malignant": 8,
+        "benign": 3
+      }
+    },
+    "train": {
+      "images": 5107,
+      "patient_groups": 49,
+      "images_by_class": {
+        "malignant": 3887,
+        "benign": 1220
+      },
+      "groups_by_class": {
+        "malignant": 38,
+        "benign": 11
+      }
+    },
+    "val": {
+      "images": 1542,
+      "patient_groups": 10,
+      "images_by_class": {
+        "malignant": 793,
+        "benign": 749
+      },
+      "groups_by_class": {
+        "malignant": 8,
+        "benign": 2
+      }
+    }
+  },
+  "audit": {
+    "patient_group_overlap": 0,
+    "specimen_overlap": 0,
+    "exact_file_overlap": 0,
+    "exact_pixel_overlap": 0
+  }
+}

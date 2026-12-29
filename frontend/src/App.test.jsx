@@ -1,40 +1,195 @@
 // @vitest-environment jsdom
 import React from 'react'
-import { afterEach, describe, it, expect, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import {afterEach,describe,it,expect,vi} from 'vitest'
+import {cleanup,fireEvent,render,screen} from '@testing-library/react'
 import App from './App'
-
-const healthy = {
-  ok: true,
-  json: async () => ({ status: 'ok', phase: 0, environment: 'development' }),
-}
-
-afterEach(() => {
-  cleanup()
-  vi.unstubAllGlobals()
+import demo from './syntheticCase.json'
+import {rawObject,rawField,encode,client,localBase,reportPath,checkQueueSource} from './api'
+import {reviewFor,blankSymptom,changeSymptom} from './clinical'
+const models={phase:6,data_mode:'synthetic',classifier:{checkpoint_status:'present_not_loaded'}}
+const response=(v)=>({ok:true,status:200,text:async()=>JSON.stringify(v)})
+afterEach(()=>{cleanup();vi.unstubAllGlobals()})
+function connect(){render(<App/>);fireEvent.change(screen.getByLabelText('Operator token'),{target:{value:'t'.repeat(32)}});fireEvent.click(screen.getByRole('button',{name:'Connect workspace'}))}
+describe('local API',()=>{
+ it('accepts only the current HTTPS origin for remote API calls',()=>{
+  vi.stubGlobal('location',new URL('https://demo.example.org'))
+  try {
+   expect(localBase('https://demo.example.org')).toBe('https://demo.example.org')
+   for(const url of ['https://other.example.org','https://demo.example.org:444','https://demo.example.org/path','http://demo.example.org','https://user@demo.example.org']) expect(()=>localBase(url)).toThrow()
+  } finally { vi.unstubAllGlobals() }
+ })
+ it('preserves lexical numbers, escaped strings and nested raw fields',()=>{
+  const raw='{"source":{"float":1.0,"exp":2e-7,"text":"}\\\"[","array":[1.00,{"z":-0.0}]},"other":true}'
+  const doc=rawField(raw,'source')
+  expect(encode({bundle:doc})).toContain('"float":1.0')
+  expect(encode({bundle:doc})).toContain('"array":[1.00,{"z":-0.0}]')
+  expect(JSON.parse(encode({bundle:doc})).bundle).toEqual(JSON.parse(raw).source)
+  expect(()=>rawObject('[]')).toThrow()
+ })
+ it('refuses remote and malformed paths',()=>{
+  expect(()=>localBase('https://example.com')).toThrow()
+  expect(()=>localBase('http://127.0.0.1:8000/private')).toThrow()
+  expect(()=>reportPath('../x')).toThrow()
+  expect(()=>client('x','https://example.com')).toThrow()
+ })
+ it('sends only authorized local calls, with redirect and credential controls',async()=>{
+  const fetch=vi.fn().mockResolvedValue(response(models));vi.stubGlobal('fetch',fetch)
+  await client('token')('/api/v1/models')
+  expect(fetch.mock.calls[0][1]).toMatchObject({headers:{Authorization:'Bearer token'},redirect:'error',cache:'no-store',credentials:'omit'})
+  await expect(client('token')('/api/v1/../secret')).rejects.toThrow()
+ })
+})
+describe('workspace',()=>{
+ it('connects to two separate research workflows',async()=>{
+  const fetch=vi.fn().mockResolvedValue(response(models));vi.stubGlobal('fetch',fetch);connect()
+  expect(await screen.findByRole('heading',{name:'New assessment'})).toBeTruthy()
+  expect(screen.getByRole('button',{name:/Brain glioma MRI/}).disabled).toBe(false)
+  expect(screen.queryByRole('button',{name:/Lung CT/})).toBeNull()
+  fireEvent.click(screen.getByRole('button',{name:'Lock workspace'}))
+  expect(screen.getByLabelText('Operator token').value).toBe('')
+ })
+ it('rejects bad API responses and keeps workspace locked',async()=>{
+  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(response({phase:0})));connect()
+  await screen.findByRole("alert")
+  expect(screen.getByRole('alert').textContent).toContain('Expected a Phase 6')
+  expect(screen.queryByRole('heading',{name:'New assessment'})).toBeNull()
+ })
+ it('requires explicit synthetic confirmation and a supplied image',async()=>{
+  vi.stubGlobal('fetch',vi.fn().mockResolvedValue(response(models)));connect()
+  await screen.findByRole('heading',{name:'New assessment'})
+  fireEvent.click(screen.getByRole('button',{name:'Continue →'}))
+  expect(screen.getByRole('alert').textContent).toContain('Confirm synthetic')
+  fireEvent.click(screen.getByRole('checkbox',{name:/I confirm/}))
+  fireEvent.click(screen.getByRole('button',{name:'Continue →'}))
+  expect(screen.getByRole('alert').textContent).toContain('Select an authorized')
+  fireEvent.click(screen.getByRole('button',{name:/Clinical context No image/}))
+  fireEvent.click(screen.getByRole('button',{name:'Continue →'}))
+  expect(screen.getByRole('heading',{name:'Clinical intake'})).toBeTruthy()
+ })
+ it('does not confirm missing or unparsed decisions',()=>{
+  const draft={draft_id:'x',candidates:[{candidate_id:'note-001',candidate:null}]}
+  expect(()=>reviewFor(draft,{})).toThrow()
+  expect(()=>reviewFor(draft,{'note-001':{action:'accept'}})).toThrow()
+  expect(reviewFor(draft,{'note-001':{action:'unresolved'}}).decisions[0].action).toBe('unresolved')
+ })
+ it('clears current timing for explicitly absent symptoms',()=>{
+  const s=changeSymptom({...blankSymptom(),duration:{value:3,unit:'weeks'},severity:'moderate'},'presence','absent')
+  expect(s.duration).toBeNull();expect(s.severity).toBe('not_assessed')
+ })
+})
+it('combines history, distinguishes identical case IDs, filters and routes MRI reports',async()=>{
+ const a='a'.repeat(32),b='b'.repeat(32)
+ const fixture={research_case_id:'SYN-SAME-001',status:'research_review_required'}
+ const fetch=vi.fn((url)=>{
+  if(url.endsWith('/api/v1/models'))return Promise.resolve(response(models))
+  if(url.endsWith('/mri/models'))return Promise.resolve(response({checkpoint_status:'approved_artifacts_present'}))
+  if(url.endsWith('/mri/assessments'))return Promise.resolve(response({assessments:[{...fixture,assessment_id:b}]}))
+  if(url.endsWith('/api/v1/assessments'))return Promise.resolve(response({assessments:[{...fixture,assessment_id:a}]}))
+  if(url.endsWith('/mri/assessments/'+b))return Promise.resolve(response({...fixture,segmentation:{status:'available',predicted_foreground_voxels:12,preview_axial_index:8,canonical_shape:[16,16,16]},hybrid:{status:'not_available'},limitations:[]}))
+  if(url.endsWith('/segmentation-preview'))return Promise.resolve({ok:false,status:404})
+  throw Error('Unexpected '+url)
+ })
+ vi.stubGlobal('fetch',fetch);connect()
+ await screen.findByRole('heading',{name:'New assessment'})
+ fireEvent.click(screen.getByRole('button',{name:/Assessment history/}))
+ await screen.findByText('MA-BRAIN-'+b.toUpperCase())
+ expect(screen.getByText('MA-BREAST-'+a.toUpperCase())).toBeTruthy()
+ fireEvent.change(screen.getByLabelText('Search case or report ID'),{target:{value:'MA-BRAIN'}})
+ expect(screen.queryByText('MA-BREAST-'+a.toUpperCase())).toBeNull()
+ fireEvent.click(screen.getByRole('button',{name:'Open',exact:true}))
+ await screen.findByRole('heading',{name:'Experimental segmentation report'})
+ expect(screen.getByText('MA-BRAIN-'+b.toUpperCase())).toBeTruthy()
+ expect(screen.queryByLabelText('Original MRI (.nii.gz)')).toBeNull()
+ expect(fetch.mock.calls.some(([url])=>url.endsWith('/mri/assessments/'+b))).toBe(true)
+})
+it('requires review and supports direct verified assessment without preview round trip',async()=>{
+ const id='c'.repeat(32)
+ const fetch=vi.fn((url,opt)=>{
+  if(url.endsWith('/api/v1/models'))return Promise.resolve(response(models))
+  if(url.endsWith('/clinical/intake'))return Promise.resolve(response({draft:{draft_id:'d',case:JSON.parse(opt.body),candidates:[]}}))
+  if(url.endsWith('/clinical/review'))return Promise.resolve(response({clinical:{status:'reviewed'}}))
+  if(url.endsWith('/api/v1/assessments')&&opt.method==='POST')return Promise.resolve(response({assessment_id:id}))
+  if(url.endsWith('/api/v1/assessments/'+id))return Promise.resolve(response({research_case_id:'SYN-DEMO-001',report_id:'MA-BREAST-'+id.toUpperCase(),status:'research_review_required'}))
+  throw Error('Unexpected '+url)
+ })
+ vi.stubGlobal('fetch',fetch);connect()
+ await screen.findByRole('heading',{name:'New assessment'})
+ fireEvent.click(screen.getByRole('button',{name:/Clinical context No image/}))
+ fireEvent.click(screen.getByRole('checkbox',{name:/I confirm/}))
+ fireEvent.click(screen.getByRole('button',{name:'Continue →'}))
+ fireEvent.change(screen.getByLabelText('Presenting concern'),{target:{value:'Fictional context'}})
+ fireEvent.click(screen.getByRole('button',{name:'Review symptoms →'}))
+ const run=await screen.findByRole('button',{name:'Confirm and analyze'})
+ expect(run.disabled).toBe(true)
+ fireEvent.click(screen.getByRole('checkbox',{name:/I reviewed/}))
+ fireEvent.click(run)
+ await screen.findByText('MA-BREAST-'+id.toUpperCase())
+ const paths=fetch.mock.calls.map(([url])=>url)
+ expect(paths.findIndex(x=>x.endsWith('/clinical/review'))).toBeLessThan(paths.findIndex(x=>x.endsWith('/api/v1/assessments')))
+ expect(paths.some(x=>x.endsWith('/evidence'))).toBe(false)
 })
 
-describe('development connection screen', () => {
-  it('requests the configured API and displays a verified connection', async () => {
-    const fetch = vi.fn().mockResolvedValue(healthy)
-    vi.stubGlobal('fetch', fetch)
-    render(<App />)
-    expect(await screen.findByText('Connected — API is healthy')).toBeTruthy()
-    expect(fetch.mock.calls[0][0]).toMatch(/\/api\/health$/)
-    expect(screen.getByText('Environment: development')).toBeTruthy()
-  })
+it('checks queue version and draft binding without altering the artifacts',()=>{
+ const draft=rawObject('{"draft_id":"abc"}')
+ const good=rawObject('{"schema_version":"phase5.3-context-selection-v4","original_draft_sha256":"abc","number":1.0}')
+ expect(()=>checkQueueSource(draft,good)).not.toThrow()
+ expect(encode(good)).toContain('1.0')
+ expect(()=>checkQueueSource(draft,rawObject('{"schema_version":"phase5-llm-spans-v1"}'))).toThrow('Wrong proposal version')
+ expect(()=>checkQueueSource(draft,rawObject('{"schema_version":"phase5.3-context-selection-v4","original_draft_sha256":"wrong"}'))).toThrow('different clinical draft')
+})
+it('displays only safe specific queue API errors',async()=>{
+ vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:false,status:422,text:async()=>JSON.stringify({detail:'LLM_QUEUE_DRAFT_MISMATCH'})}))
+ await expect(client('token')('/api/v1/clinical/review-queue','POST',{})).rejects.toThrow('different clinical draft')
+ vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:false,status:422,text:async()=>JSON.stringify({detail:'private path'})}))
+ await expect(client('token')('/api/v1/clinical/review-queue','POST',{})).rejects.toThrow('could not validate')
+})
 
-  it('reports connection failure and can retry successfully', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(healthy))
-    render(<App />)
-    expect(await screen.findByText(/Connection failed/)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Check again' }))
-    expect(await screen.findByText('Connected — API is healthy')).toBeTruthy()
-  })
+it('loads exact demo even without structuredClone and reloads intake without losing the selected image',async()=>{
+ vi.stubGlobal('structuredClone',undefined)
+ vi.stubGlobal('URL',class extends URL {static createObjectURL(){return 'blob:local-test'} static revokeObjectURL(){}})
+ const fetch=vi.fn((url,opt)=>{
+  if(url.endsWith('/models'))return Promise.resolve(response(models))
+  if(url.endsWith('/clinical/intake'))return Promise.resolve(response({draft:{draft_id:'demo',case:JSON.parse(opt.body),candidates:[]}}))
+  throw Error('Unexpected '+url)
+ })
+ vi.stubGlobal('fetch',fetch);connect()
+ await screen.findByRole('heading',{name:'New assessment'})
+ fireEvent.click(screen.getByRole('button',{name:'Load synthetic demo'}))
+ expect(screen.getByText(/Exact synthetic demo loaded/)).toBeTruthy()
+ const image=new File(['test-fixture'],'fixture.png',{type:'image/png'})
+ fireEvent.change(screen.getByLabelText('Select image'),{target:{files:[image]}})
+ fireEvent.click(screen.getByRole('checkbox',{name:/I confirm/}))
+ fireEvent.click(screen.getByRole('button',{name:'Continue →'}))
+ expect(screen.getByLabelText('Fictional age').value).toBe('42')
+ expect(screen.getByLabelText('Fictional note 4').value).toBe('Breast pain and fatigue')
+ expect(screen.getAllByLabelText('History statement')).toHaveLength(2)
+ fireEvent.change(screen.getByLabelText('Fictional note 1'),{target:{value:'changed'}})
+ expect(screen.queryByText(/Exact synthetic demo loaded/)).toBeNull()
+ fireEvent.click(screen.getByRole('button',{name:'Replace with exact demo intake'}))
+ expect(screen.getByLabelText('Fictional note 1').value).toBe(demo.symptom_notes[0].text)
+ expect(screen.getByText(/Exact synthetic demo loaded/)).toBeTruthy()
+ fireEvent.click(screen.getByRole('button',{name:'Back',exact:true}))
+ expect(screen.getByText(/fixture.png/)).toBeTruthy()
+ expect(screen.getByRole('checkbox',{name:/I confirm/}).checked).toBe(true)
+ fireEvent.click(screen.getByRole('button',{name:'Continue →'}))
+ fireEvent.click(screen.getByRole('button',{name:'Review symptoms →'}))
+ await screen.findByRole('heading',{name:'Check the suggested symptoms'})
+ const req=fetch.mock.calls.find(([url])=>url.endsWith('/clinical/intake'))
+ expect(JSON.parse(req[1].body)).toEqual(demo)
+})
 
-  it('rejects an unexpected response instead of showing success', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: 'wrong' }) }))
-    render(<App />)
-    expect(await screen.findByText(/Connection failed/)).toBeTruthy()
-  })
+it('lets visitors choose a preset without credentials or local uploads',async()=>{
+ const fetch=vi.fn().mockResolvedValueOnce(response({token:'guest-test'}))
+  .mockResolvedValueOnce(response(models)).mockResolvedValue({ok:false,status:429})
+ vi.stubGlobal('fetch',fetch)
+ render(<App/>)
+ fireEvent.click(screen.getByRole('button',{name:'Explore sample cases'}))
+ fireEvent.click(await screen.findByRole('button',{name:'Analyze brain MRI'}))
+ await screen.findByText(/server is busy/i)
+ expect(fetch.mock.calls[0][1].headers).not.toHaveProperty('Authorization')
+ expect(fetch.mock.calls.find(c=>c[0].endsWith('/examples/mri'))[0]).toMatch(/examples\/mri$/)
+ expect(fetch.mock.calls.find(c=>c[0].endsWith('/examples/mri'))[1].headers.Authorization).toBe('Bearer guest-test')
+ expect(document.querySelector('input[type=file]')).toBeNull()
+ fireEvent.click(screen.getByRole('button',{name:'End visit'}))
+ expect(fetch.mock.calls.at(-1)[1].method).toBe('DELETE')
 })

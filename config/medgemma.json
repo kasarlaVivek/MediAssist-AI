@@ -1,0 +1,17 @@
+{
+  "model_id": "google/medgemma-1.5-4b-it",
+  "revision": "91850547d9f0b2fdd21aa7c5f4f3d1a8a52c243b",
+  "quantization": "nf4",
+  "max_new_tokens": 384,
+  "supported_modality": "breast_histopathology",
+  "max_file_bytes": 10485760,
+  "max_pixels": 4000000,
+  "min_side": 224,
+  "min_spatial_std": 2.0,
+  "benchmark_dataset": "flaviagiammarino/path-vqa",
+  "benchmark_revision": "main",
+  "description_max_new_tokens": 96,
+  "vqa_max_new_tokens": 48,
+  "color_max_new_tokens": 32,
+  "benchmark_max_new_tokens": 12
+}
